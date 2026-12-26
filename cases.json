@@ -1,0 +1,48 @@
+{
+  "museum": "failure-museum",
+  "version": "0.1.0",
+  "cases": [
+    {
+      "id": "fm-0001",
+      "domain": "additive-manufacturing",
+      "title": "False PASS on thin-wall bracket with undisclosed reference settings",
+      "date": "2026-12-26",
+      "attempted": "Automated printability verdict on an STL with thin fins, judged under default reference printer settings.",
+      "evidence_available": "Geometry only; no printer, material, orientation, or support policy stated by the user.",
+      "decision": "ACT — issued PASS without disclosing assumed context.",
+      "outcome": "Independent audit found the PASS unsupported: verdict depended on undisclosed defaults.",
+      "root_cause": "Reference-scope verdict presented as unconditional. Assumed context fields were not disclosed.",
+      "prevention": "Scoped Reference PASS with every assumed/defaulted field explicitly disclosed; unstated support policy forces ABSTAIN.",
+      "cost": "Trust: a PASS that cannot be defended under audit.",
+      "source": "3DP-Agent independent audit package, 2026-12-26 (internal); benchmark DOI 10.5281/zenodo.25616684"
+    },
+    {
+      "id": "fm-0002",
+      "domain": "bci",
+      "title": "Single-trial EEG decoder with calibrated accuracy but unacceptable rest false-trigger rate",
+      "date": "2026-12-19",
+      "attempted": "Motor-imagery intent decoding from EEG (PhysioNet EEGMMIDB) for device control.",
+      "evidence_available": "Calibrated Cz-beta offset generalized across 30 unseen participants (diff +0.104, 23/30, p=0.000015).",
+      "decision": "ABSTAIN — not deployed for control.",
+      "outcome": "Audit showed single-trial noise and rest-state false triggers too high for safe actuation despite real signal.",
+      "root_cause": "Average accuracy hid the failure mode that matters: false triggers at rest.",
+      "prevention": "Multi-evidence fusion: EEG prepare, EMG confirm, IMU permit; conflict forces abstain.",
+      "cost": "None incurred — abstention prevented an unsafe deployment.",
+      "source": "NeuroLume Gate A audit toolkit, PhysioNet submission under review (2026-12-20)"
+    },
+    {
+      "id": "fm-0003",
+      "domain": "agent",
+      "title": "Outcome-feedback loop shipped without a user entry point",
+      "date": "2026-12-26",
+      "attempted": "Real-outcome feedback for printability judgments: judgment_id binding, scorecard with n-gating.",
+      "evidence_available": "Code merged and deployed; database migration not executed; web one-click and MCP tool not built.",
+      "decision": "ACT — announced as live.",
+      "outcome": "Self-audit found zero user path to submit feedback; scorecard honestly reported missing table.",
+      "root_cause": "Backend completeness mistaken for loop closure; migration and entry points were the actual blockers.",
+      "prevention": "End-to-end verification as the user sees it before claiming live; honest error state instead of fake success.",
+      "cost": "One day of claimed-but-absent functionality.",
+      "source": "3DP-Agent PR #99 and self-audit, 2026-12-26"
+    }
+  ]
+}
